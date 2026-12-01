@@ -10,14 +10,21 @@
 <button onclick="alert('حياك الله في موقع شجاع!')">اضغط هنا</button>
 <div id="products"></div>
 <script>
-const products = [
-  { name: "قميص أبيض", price: 50 },
-  { name: "بنطلون أسود", price: 80 }
-];
-const box = document.getElementById("products");
-for (const p of products) {
-  box.innerHTML += '<div style="border: 1px solid gray; padding: 10px; margin: 20px; border-radius: 10px;"><h2>' + p.name + '</h2><p>السعر: ' + p.price + ' ريال</p></div>';
+const SUPABASE_URL = "https://fqkzqowmjfvkhmnyjoen.supabase.co";
+const SUPABASE_KEY = "sb_publishable_TKLJOt5Cfts7rcbV3ZjM-A_93liELy8";
+
+async function loadProducts() {
+  const res = await fetch(SUPABASE_URL + "/rest/v1/products?select=*", {
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
+  });
+  const products = await res.json();
+  const box = document.getElementById("products");
+  box.innerHTML = "";
+  for (const p of products) {
+    box.innerHTML += '<div style="border: 1px solid gray; padding: 10px; margin: 20px; border-radius: 10px;"><h2>' + p.name + '</h2><p>السعر: ' + p.price + ' ريال</p></div>';
+  }
 }
+loadProducts();
 </script>
 </body>
 </html>
