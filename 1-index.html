@@ -1,0 +1,23 @@
+<!DOCTYPE html><html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>موقعي الأول</title>
+</head>
+<body style="text-align: center;" dir="rtl"><h1>مرحباً بك في موقعي!</h1>
+
+<p>أنا أتعلم إنشاء المواقع الإلكترونية.</p>
+
+<button onclick="alert('حياك الله في موقع شجاع!')">اضغط هنا</button>
+<div id="products"></div>
+<script>
+const products = [
+  { name: "قميص أبيض", price: 50 },
+  { name: "بنطلون أسود", price: 80 }
+];
+const box = document.getElementById("products");
+for (const p of products) {
+  box.innerHTML += '<div style="border: 1px solid gray; padding: 10px; margin: 20px; border-radius: 10px;"><h2>' + p.name + '</h2><p>السعر: ' + p.price + ' ريال</p></div>';
+}
+</script>
+</body>
+</html>
